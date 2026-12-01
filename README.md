@@ -2,6 +2,14 @@
 
 An Electron app for managing, sorting, and reading several comics from one library.
 
+![Comic library grid](docs/screenshots/library.png)
+
+| Group Unsorted pages by filename | Reader with magnifier |
+| --- | --- |
+| ![Unsorted pages grouped by filename](docs/screenshots/group-by-filename.png) | ![Reader with magnifier lens](docs/screenshots/reader.png) |
+
+Screenshots use generated placeholder pages.
+
 ## Run on Linux
 
 Install Node.js and npm, then run:
@@ -23,7 +31,7 @@ comics/Unsorted/      imported pages moved into the project
 comics/<comic name>/  managed pages assigned to each comic
 ```
 
-`data/library.json` is authoritative. Back it up with the `comics/` folder if you use managed images.
+`data/library.json` is authoritative. Back it up with the `comics/` folder if you use managed images. Both folders are listed in `.gitignore`, so your library is never committed.
 
 ## Using it
 
