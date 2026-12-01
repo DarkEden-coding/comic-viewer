@@ -6,6 +6,7 @@ const fs = require('fs/promises');
 const fss = require('fs');
 const crypto = require('crypto');
 const { pathToFileURL, fileURLToPath } = require('url');
+const { registerWindowControlHandlers, attachMacWindowControls } = require('./window-controls');
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.jpe', '.jfif', '.png', '.gif', '.webp', '.bmp', '.avif', '.tif', '.tiff']);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
@@ -290,15 +291,22 @@ async function renameToOrder(comicId) {
   return librarySnapshot();
 }
 
-/** Create the application window with native Linux window controls. */
+/** Window frame per platform: native on Linux, custom buttons on macOS, an overlay on Windows. */
+function titleBarOptions() {
+  if (process.platform === 'linux') return {};
+  if (process.platform === 'darwin') return { titleBarStyle: 'hidden' };
+  return { titleBarStyle: 'hidden', titleBarOverlay: { color: '#1a1c21', symbolColor: '#8b919c', height: 44 } };
+}
+
+/** Create the application window. */
 function createWindow() {
-  const linux = process.platform === 'linux';
   win = new BrowserWindow({
     width: 1360, height: 840, minWidth: 800, minHeight: 520, show: false,
     backgroundColor: '#1a1c21',
-    ...(linux ? {} : { titleBarStyle: 'hidden', titleBarOverlay: { color: '#1a1c21', symbolColor: '#8b919c', height: 44 } }),
+    ...titleBarOptions(),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
+  if (process.platform === 'darwin') attachMacWindowControls(win);
   win.removeMenu();
   win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   win.once('ready-to-show', () => win.show());
@@ -325,6 +333,7 @@ app.whenReady().then(async () => {
 
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
 
+registerWindowControlHandlers();
 ipcMain.handle('library', () => librarySnapshot());
 ipcMain.handle('import-pages', () => importPages());
 ipcMain.handle('create-comic', async (_event, name) => {

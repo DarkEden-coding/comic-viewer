@@ -76,6 +76,58 @@ body {
 
 .group { display: flex; gap: 8px; }
 
+/* -------------------------------------------------- macOS window buttons */
+
+.window-controls {
+  -webkit-app-region: no-drag;
+  position: fixed;
+  z-index: 200;
+  top: 0; left: 14px;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.window-controls button {
+  appearance: none;
+  border: 0;
+  width: 12px; height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: default;
+  box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25);
+}
+.window-controls [data-action="close"] { background: #ff5f57; }
+.window-controls [data-action="minimize"] { background: #febc2e; }
+.window-controls [data-action="fullscreen"] { background: #28c840; }
+.window-controls button:active { filter: brightness(.75); }
+
+.window-controls svg {
+  width: 12px; height: 12px;
+  grid-area: 1 / 1;
+  fill: none;
+  stroke: rgba(0, 0, 0, .6);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.window-controls svg .solid { fill: rgba(0, 0, 0, .6); stroke: none; }
+.window-controls:hover svg { opacity: 1; }
+.window-controls .glyph-zoom,
+.window-controls.alt .glyph-fullscreen { display: none; }
+.window-controls.alt .glyph-zoom { display: block; }
+
+/* Inactive windows show grey buttons until hovered, as macOS does. */
+body.window-blurred .window-controls:not(:hover) button { background: #4a4d55; box-shadow: none; }
+/* Minimize does nothing in full screen. */
+body.fullscreen .window-controls [data-action="minimize"] { background: #4a4d55; box-shadow: none; pointer-events: none; }
+body.fullscreen .window-controls [data-action="minimize"] svg { display: none; }
+
+body.mac #bar { padding-left: 84px; }
+body.mac .viewer-bar { padding: 0 16px 0 84px; }
+
 /* --------------------------------------------------------------- buttons */
 
 .btn {

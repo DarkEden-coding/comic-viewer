@@ -81,6 +81,19 @@
     <button class="btn ghost small" id="btnClose">Close</button>
   </div>
 </div>
+<div id="windowControls" class="window-controls" hidden>
+  <button type="button" data-action="close" tabindex="-1" aria-label="Close window">
+    <svg viewBox="0 0 12 12"><path d="M3.75 3.75l4.5 4.5M8.25 3.75l-4.5 4.5" /></svg>
+  </button>
+  <button type="button" data-action="minimize" tabindex="-1" aria-label="Minimize window">
+    <svg viewBox="0 0 12 12"><path d="M3 6h6" /></svg>
+  </button>
+  <button type="button" data-action="fullscreen" tabindex="-1" aria-label="Toggle full screen (Option-click to zoom)">
+    <svg class="glyph-fullscreen" viewBox="0 0 12 12"><path class="solid" d="M3.5 3.5h4.25L3.5 7.75zM8.5 8.5H4.25L8.5 4.25z" /></svg>
+    <svg class="glyph-zoom" viewBox="0 0 12 12"><path d="M6 3.25v5.5M3.25 6h5.5" /></svg>
+  </button>
+</div>
+<script src="window-controls.js"></script>
 <script src="renderer.js"></script>
 </body>
 </html>

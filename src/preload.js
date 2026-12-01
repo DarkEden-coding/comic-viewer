@@ -3,6 +3,9 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('comic', {
+  platform: process.platform,
+  windowControl: (action) => ipcRenderer.send('window-control', action),
+  onWindowState: (callback) => ipcRenderer.on('window-state', (_event, windowState) => callback(windowState)),
   library: () => ipcRenderer.invoke('library'),
   importPages: () => ipcRenderer.invoke('import-pages'),
   createComic: (name) => ipcRenderer.invoke('create-comic', name),
